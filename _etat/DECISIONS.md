@@ -6,6 +6,13 @@ depuis les scripts et le `git log` : la décision est certaine, sa date est appr
 
 ---
 
+## 2027-01-01 — Retour d'André : bassin, tests par station, article resserré
+- **Décision** (JF) : intégrer à l'article les corrections d'André, un contrôle « bassin » **exploratoire** (analyse vii, court paragraphe et figure supplémentaire, pas un point central) et les tests de catégorie station par station (viii) ; réduire « Plate position » à un paragraphe en gardant le détail dans le supplément.
+- **Raison** : retour d'André du même jour (`docs/reponses_andre_2027-01-01.md`). Deux à cinq stations par bassin, celles de l'Ain et de l'Ardèche pêchées à un jour d'écart au plus et sur les mêmes plaques : bassin et date ne sont pas séparables.
+- **Impact** : R43–R46 ; Tables S10, S11 et Figure S5 nouvelles, PERMDISP devient Table S12 et Figure S6 ; 55 références, renumérotées dans l'ordre de première citation ; auteurs et adresses désormais dans `MS` (le script 72 ne les insère plus) ; paquet régénéré (21 Additional files). E. Guivier ajouté aux remerciements (il a décliné d'être auteur, échange avec JF du 2026-10-07).
+- **Réserve** : règles de (vii) et (viii) écrites avant calcul mais non commitées avant ; premier passage hors dépôt, refait depuis le dépôt (sorties identiques).
+- **Session** : Analyse puis Rédaction. Réf. `scripts/77`–`79`.
+
 ## 2026-10-07 — Miroir GitHub : public, synchronisé avec l'historique complet
 - **Décision** (JF, 2026-10-07) : le dépôt `github.com/martinjfsupagro/microbiome-hybrid` reste **public** et il est synchronisé avec l'historique complet du cluster, y compris `_etat/`, `docs/` et la version de travail annotée (`MS`, notes grises). Aucune exclusion.
 - **Raison** : le dépôt était déjà public et à jour au 05/10. Le 07/10, l'API et les fichiers bruts répondent sans authentification (HTTP 200 ; témoin : 404 sur un dépôt inexistant). `main` y pointait sur `7c55973` (poussé le 2026-10-05 à 16:04 UTC, ancêtre du HEAD du cluster), qui contient déjà `_etat/` (7 fichiers), `docs/manuscrit/Article.docx` annoté, 16 `docs/decision_*.md` et 69 fichiers de `ena_deposit/`. Les notes antérieures (miroir « arrêté au 25/09, `72666a3` », README « private ») étaient fausses. L'auteur du push du 05/10 et du passage en public n'est pas identifié. L'article cite le dépôt (référence [51]).

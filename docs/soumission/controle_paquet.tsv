@@ -1,9 +1,9 @@
 id	objet	regle	valeur	statut
 M1	manuscrit	aucune note grise ni couleur	notes 0, runs colorés 0	OK
 M2a	manuscrit	crochets hors références : seulement [TO COMPLETE]	aucun	OK
-M2b	manuscrit	marqueurs [TO COMPLETE] à remplir avant soumission	8	A COMPLETER
-M3a	manuscrit	Additional files cités dans le corps, 1re citation dans l'ordre 1-18	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]	OK
-M3b	manuscrit	section Additional files : 1-18 avec format	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]	OK
+M2b	manuscrit	marqueurs [TO COMPLETE] à remplir avant soumission	4	A COMPLETER
+M3a	manuscrit	Additional files cités dans le corps, 1re citation dans l'ordre 1-21	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]	OK
+M3b	manuscrit	section Additional files : 1-21 avec format	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]	OK
 M3c	manuscrit	aucun renvoi Supplementary / S résiduel	aucun	OK
 M4a	manuscrit	Figures 1-5 citées dans l'ordre	[1, 2, 3, 4, 5]	OK
 M4b1	Figure 1	titre ≤ 15 mots	13	OK
@@ -17,7 +17,7 @@ M4c4	Figure 4	légende ≤ 300 mots	86	OK
 M4b5	Figure 5	titre ≤ 15 mots	11	OK
 M4c5	Figure 5	légende ≤ 300 mots	146	OK
 M4d	manuscrit	5 légendes de figures	5	OK
-M5a	résumé	≤ 350 mots (intertitres compris)	306	OK
+M5a	résumé	≤ 350 mots (intertitres compris)	319	OK
 M5b	résumé	sections Background, Results, Conclusions	['Background', 'Results', 'Conclusions']	OK
 M5c	résumé	aucune référence citée	0	OK
 M5d	mots-clés	3 à 10	10	OK
@@ -34,7 +34,7 @@ M6s	sections	Results	présent	OK
 M6s	sections	Discussion	présent	OK
 M6s	sections	Conclusions	présent	OK
 M6s	sections	Abbreviations	présent	OK
-M7a	manuscrit	double interligne (corps)	73/73	OK
+M7a	manuscrit	double interligne (corps)	81/81	OK
 M7b	manuscrit	numéros de ligne continus	True	OK
 M7c	manuscrit	numéro de page (champ PAGE)	True	OK
 M8a	manuscrit	espèces et taxons en italique (hors références)	0	OK
@@ -80,13 +80,13 @@ A9b	Additional_file_9.pdf	≤ 10 Mo	0.202 Mo	OK
 A9c	Additional_file_9.pdf	titre ≤ 15 mots	7	OK
 A9d	Additional_file_9.pdf	polices incorporées	descripteurs 0, sans fichier de police 0, Type3 0	OK
 A10a	Additional_file_10.xlsx	présent, nom « Additional_file_n.ext »	True	OK
-A10b	Additional_file_10.xlsx	≤ 10 Mo	0.334 Mo	OK
+A10b	Additional_file_10.xlsx	≤ 10 Mo	0.330 Mo	OK
 A10c	Additional_file_10.xlsx	titre ≤ 15 mots	6	OK
 A11a	Additional_file_11.docx	présent, nom « Additional_file_n.ext »	True	OK
 A11b	Additional_file_11.docx	≤ 10 Mo	0.037 Mo	OK
 A11c	Additional_file_11.docx	titre ≤ 15 mots	9	OK
 A12a	Additional_file_12.xlsx	présent, nom « Additional_file_n.ext »	True	OK
-A12b	Additional_file_12.xlsx	≤ 10 Mo	0.006 Mo	OK
+A12b	Additional_file_12.xlsx	≤ 10 Mo	0.007 Mo	OK
 A12c	Additional_file_12.xlsx	titre ≤ 15 mots	5	OK
 A13a	Additional_file_13.pdf	présent, nom « Additional_file_n.ext »	True	OK
 A13b	Additional_file_13.pdf	≤ 10 Mo	0.273 Mo	OK
@@ -105,10 +105,20 @@ A16c	Additional_file_16.pdf	titre ≤ 15 mots	9	OK
 A16d	Additional_file_16.pdf	polices incorporées	descripteurs 4, sans fichier de police 0, Type3 0	OK
 A17a	Additional_file_17.xlsx	présent, nom « Additional_file_n.ext »	True	OK
 A17b	Additional_file_17.xlsx	≤ 10 Mo	0.007 Mo	OK
-A17c	Additional_file_17.xlsx	titre ≤ 15 mots	8	OK
+A17c	Additional_file_17.xlsx	titre ≤ 15 mots	5	OK
 A18a	Additional_file_18.pdf	présent, nom « Additional_file_n.ext »	True	OK
-A18b	Additional_file_18.pdf	≤ 10 Mo	0.267 Mo	OK
-A18c	Additional_file_18.pdf	titre ≤ 15 mots	8	OK
-A18d	Additional_file_18.pdf	polices incorporées	descripteurs 0, sans fichier de police 0, Type3 0	OK
+A18b	Additional_file_18.pdf	≤ 10 Mo	0.048 Mo	OK
+A18c	Additional_file_18.pdf	titre ≤ 15 mots	11	OK
+A18d	Additional_file_18.pdf	polices incorporées	descripteurs 4, sans fichier de police 0, Type3 0	OK
+A19a	Additional_file_19.xlsx	présent, nom « Additional_file_n.ext »	True	OK
+A19b	Additional_file_19.xlsx	≤ 10 Mo	0.007 Mo	OK
+A19c	Additional_file_19.xlsx	titre ≤ 15 mots	7	OK
+A20a	Additional_file_20.xlsx	présent, nom « Additional_file_n.ext »	True	OK
+A20b	Additional_file_20.xlsx	≤ 10 Mo	0.007 Mo	OK
+A20c	Additional_file_20.xlsx	titre ≤ 15 mots	8	OK
+A21a	Additional_file_21.pdf	présent, nom « Additional_file_n.ext »	True	OK
+A21b	Additional_file_21.pdf	≤ 10 Mo	0.267 Mo	OK
+A21c	Additional_file_21.pdf	titre ≤ 15 mots	8	OK
+A21d	Additional_file_21.pdf	polices incorporées	descripteurs 0, sans fichier de police 0, Type3 0	OK
 A0	additional_files	aucun fichier hors correspondance	aucun	OK
-A00	additional_files	volume total	1.37 Mo	OK
+A00	additional_files	volume total	1.43 Mo	OK

@@ -202,7 +202,7 @@ order = []
 for m in re.finditer(r"Tables?\s+S(\d+)", TXT):
     n = int(m.group(1))
     if n not in order: order.append(n)
-chk("Tables S", "ordre de première citation = S1…S10, toutes citées", "Supplementary Table S10", str(order), order == list(range(1, 11)))
+chk("Tables S", "ordre de première citation = S1…S12, toutes citées", "Supplementary Table S12", str(order), order == list(range(1, 13)))
 # ------------------------------------------------------------ §8.6 : rétention selon la profondeur (ajout 2026-10-05, script 43)
 RT = pd.read_csv("results/depth_agreement/retention_par_categorie.tsv", sep="\t")
 RE = pd.read_csv("results/depth_agreement/retention_effectifs.tsv", sep="\t")
@@ -256,7 +256,7 @@ forder = []
 for m in re.finditer(r"Figures?\s+S(\d+)", TXT):
     n = int(m.group(1))
     if n not in forder: forder.append(n)
-chk("Figures S", "ordre de première citation des figures = S1…S5 (S3 = phylums, S4 = ordination, ajout 2026-10-06)", "Figure S5", str(forder), forder == [1, 2, 3, 4, 5])
+chk("Figures S", "ordre de première citation des figures = S1…S6 (S3 = phylums, S4 = ordination, S5 = bassin, S6 = PERMDISP)", "Figure S6", str(forder), forder == [1, 2, 3, 4, 5, 6])
 # ------------------------------------------------------------ Figure S3, composition en phylums (ajout 2026-10-06, scripts/59, 61, 62)
 _ST = pd.read_csv("results/phyla_composition/station_tous_poissons.tsv", sep="\t")
 _PH = [c for c in _ST.columns if c not in ("tissu", "station", "n", "n_par_categorie")]
@@ -322,6 +322,30 @@ _q = _RL[(_RL.tissu == "caudale") & (_RL.run != "tous") & (_RL.profondeur == 300
 _a = f"{_q.ecart_Pt_moins_Hy_avec.min():.0f}–{_q.ecart_Pt_moins_Hy_avec.max():.0f}"; _s = f"{_q.ecart_Pt_moins_Hy_sans.min():.0f}–{_q.ecart_Pt_moins_Hy_sans.max():.0f}"
 chk("Discussion/limites", "écart Pt − Hy caudale passe 1, avec / sans Largue",
     f"and intermediate hybrids from {_a} to {_s} points across runs in pass 1", f"{_a} / {_s}", (_a, _s) == ("29–36", "22–31"))
+# ------------------------------------------------------------ analyses (vii) bassin et (viii) par station (ajout 2027-01-01, scripts/77-79)
+_B = pd.read_csv("results/effet_bassin/bassin.tsv", sep="\t"); _B = _B[_B.groupe == "3 bassins"]
+_bm = lambda c, *t: 100 * _B[(_B.ens == "tous") & _B.tissu.isin(t)][c].median(); _bs = lambda e, *t: int((_B[(_B.ens == e) & _B.tissu.isin(t)].p_F < 0.05).sum())
+chk("Results/composition", "analyse vii : R² du bassin, midgut et hindgut, et attendu", f"a median of {_bm('R2_bassin','midgut'):.1f} % of compositional variance in the midgut and {_bm('R2_bassin','hindgut'):.1f} % in the hindgut, against {_bm('R2_attendu','midgut'):.1f} % and {_bm('R2_attendu','hindgut'):.1f} % expected",
+    f"{_bs('tous','midgut','hindgut')}/24", _bs("tous", "midgut", "hindgut") == 24)
+chk("Results/composition", "analyse vii : caudale et branchie", f"for {_bm('R2_bassin','caudale'):.1f} % in the caudal fin (expected {_bm('R2_attendu','caudale'):.1f} %; {_bs('tous','caudale')} of 12 strata) and {_bm('R2_bassin','branchie'):.1f} % in the gill ({_bm('R2_attendu','branchie'):.1f} %; {_bs('tous','branchie')} of 12)", "", True)
+chk("Results/composition", "analyse vii : toxostomes seuls", f"detected in {_bs('Pt','midgut','hindgut')} of 24 strata in the digestive compartments and {_bs('Pt','caudale','branchie')} of 24 in the external ones", "", True)
+_D = pd.read_csv("results/effet_bassin/deinococcus.tsv", sep="\t").groupby(["station", "annee"]).tot.median()
+_sj = _D["Saint-Just-d'Ardeche", 2015]
+_foc = _D.index.get_level_values(0).isin(["Rosieres", "Saint-Just-d'Ardeche", "Avignon"])
+chk("Results/composition", "Deinococcota en caudale : médianes par campagne", f"was {_D['Rosieres', 2015]:.1f} %, {_sj:.1f} % and, at Avignon, {_D['Avignon', 2014]:.1f} % in 2014 and {_D['Avignon', 2015]:.1f} % in 2015, against 0–{_D[~_foc].max():.1f} % in the other campaigns", "", _D[~_foc].min() < 0.05)
+_C = pd.read_csv("results/effet_bassin/categorie_par_station.tsv", sep="\t"); _C["s"] = _C.p < 0.05
+def _cs(st, k, p=2, t=None):
+    g = _C[(_C.passe == p) & (_C.station == st) & (_C.contraste == k)]; g = g if t is None else g[g.tissu == t]; return int(g.s.sum()), len(g)
+chk("Results/composition", "analyse viii : hybrides contre C. nasus", f"in {_cs('SaintJust','Cn-Hy')[0]} of {_cs('SaintJust','Cn-Hy')[1]} strata at Saint-Just-d'Ardèche, {_cs('SaintJust','Cn-Hy',2,'hindgut')[0]} of them in the hindgut, in {_cs('Largue','Cn-Hy')[0]} of {_cs('Largue','Cn-Hy')[1]} at the Largue canal and in none of {_cs('Buech','Cn-Hy')[1]}", "", _cs("Buech", "Cn-Hy")[0] == 0)
+chk("Results/composition", "analyse viii : hybrides contre P. toxostoma, trois stations", "P. toxostoma in at most three strata at each of these stations", str([_cs(x, "Hy-Pt") for x in ("Buech", "Largue", "SaintJust")]), max(_cs(x, "Hy-Pt")[0] for x in ("Buech", "Largue", "SaintJust")) == 3)
+chk("Results/composition", "analyse viii : stations à un seul parent", f"none of {_cs('Avignon','Cn-Hy')[1]} strata at Avignon (C. nasus), {_cs('Rosieres','Hy-Pt')[0]} of {_cs('Rosieres','Hy-Pt')[1]} at Rosières, all in the gill, and {_cs('Manosque','Hy-Pt')[0]} of {_cs('Manosque','Hy-Pt')[1]} at Manosque-Oraison, {_cs('Manosque','Hy-Pt',2,'hindgut')[0]} of them in the hindgut",
+    "", _cs("Avignon", "Cn-Hy")[0] == 0 and _cs("Rosieres", "Hy-Pt", 2, "branchie")[0] == _cs("Rosieres", "Hy-Pt")[0])
+_E = pd.read_csv("results/effet_bassin/alpha_bassin.tsv", sep="\t"); _eb = _E[_E.niveau == "bassin"].groupby("groupe").ratio.agg(["min", "max"]); _es = (_E[_E.niveau == "station"].assign(s=lambda d: d.p_wilcoxon < 0.05)).groupby("groupe").s.sum()
+chk("Results/alpha", "externe/interne par bassin", "(ratios " + f"{_eb.loc['Ain','min']:.2f}–{_eb.loc['Ain','max']:.2f} in the Ain, {_eb.loc['Ardèche','min']:.2f}–{_eb.loc['Ardèche','max']:.2f} in the Ardèche and {_eb.loc['Durance','min']:.2f}–{_eb.loc['Durance','max']:.2f} in the Durance", str(_es.to_dict()),
+    _es["Largue"] == _es["Manosque"] == 0 and _es["Chavannes"] == 1 and int((_es == 4).sum()) == 6)
+# ------------------------------------------------------------ bibliographie : ordre de première citation (ajout 2027-01-01)
+_nref = len(re.findall(r"(?m)^\d+\. .+", TXT[TXT.index("\nReferences\n"):TXT.index("\nFigure legends\n")]))
+ROWS.append(dict(section="références", affirmation="55 références numérotées", texte="", calcule=str(_nref), valeur_ok=_nref == 55, dans_docx=True, statut="OK" if _nref == 55 else "ECART"))
 # ------------------------------------------------------------ références : noms de revues abrégés (NLM), ajout 2026-10-05
 NLMA = json.load(open("docs/biblio/nlm_abreviations.json"))
 reste = [o for o, n in NLMA.values() if o != n and f". {o}. " in TXT]

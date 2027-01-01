@@ -10,7 +10,7 @@ Usage : 73-additional_files.py <Supplementary_Data.docx> <correspondance_additio
   Additional file 10 (Table S7) : les 2 304 runs du fichier préparé pour l'ENA à la place de l'extrait, plus l'accession
   d'échantillon (reçu ENA) et l'année de collecte de l'état ENA actuel (corrige 15Per2015Ch03A, pêché en 2014) ;
 - notes -> Additional_file_n.docx : le bloc de la note dans une copie du supplément (styles conservés), titre renuméroté ;
-- figures -> Additional_file_n.pdf : PDF vectoriels quand ils existent (S3, S4), sinon PNG -> PDF à 300 dpi (S1, S2, S5).
+- figures -> Additional_file_n.pdf : PDF vectoriels quand ils existent (S3, S4, S5), sinon PNG -> PDF à 300 dpi (S1, S2, S6).
 """
 import sys, os, re, csv, copy, shutil, hashlib
 import docx, pandas as pd
@@ -30,7 +30,7 @@ COR = {r["element"]: r for r in csv.DictReader(open(CORF), delimiter="\t")}
 S = docx.Document(SUP)
 body, ELEMS = SC.elements_supplement(S)
 FIG = {"F1": ("fig_S1_depth_tradeoff.png", "png"), "F2": ("fig_S2_position_effect.png", "png"), "F3": ("fig_S3_phyla.pdf", "pdf"),
-       "F4": ("fig_S4_ordination.pdf", "pdf"), "F5": ("fig_S5_permdisp.png", "png")}
+       "F4": ("fig_S4_ordination.pdf", "pdf"), "F5": ("fig_S5_bassin.pdf", "pdf"), "F6": ("fig_S6_permdisp.png", "png")}
 
 
 def propre(t):

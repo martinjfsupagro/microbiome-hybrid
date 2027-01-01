@@ -1,16 +1,16 @@
 # Paquet de soumission — Animal Microbiome (Research article)
 
-Produit le 2026-10-06 à partir de la version de travail (docs/manuscrit/Article.docx md5 45f52898, Supplementary_Data.docx md5 e050a354),
+Produit le 2027-01-01 à partir de la version de travail (docs/manuscrit/Article.docx md5 5eb5e76e, Supplementary_Data.docx md5 1ed421cc),
 qui reste la référence annotée (notes grises conservées). Ce dossier est entièrement dérivé par script : ne pas l'éditer à la main,
 modifier la version de travail puis régénérer.
 
 | Fichier | Contenu |
 |---|---|
-| Manuscript_microbiome-hybrid.docx | manuscrit sans notes, Additional files 1–18 cités dans l'ordre, double interligne, lignes et pages numérotées, 8 marqueurs [TO COMPLETE] |
+| Manuscript_microbiome-hybrid.docx | manuscrit sans notes, Additional files 1–21 cités dans l'ordre, double interligne, lignes et pages numérotées, 4 marqueurs [TO COMPLETE] |
 | figures/Fig1.png … Fig5.png | figures principales, une par fichier, dans l'ordre d'appel (≈300 dpi à 170 mm) |
-| additional_files/Additional_file_1 … 18 | un fichier par élément du supplément (tables .xlsx, notes .docx, figures .pdf) ; bilan_additional_files.tsv = tailles et md5 |
+| additional_files/Additional_file_1 … 21 | un fichier par élément du supplément (tables .xlsx, notes .docx, figures .pdf) ; bilan_additional_files.tsv = tailles et md5 |
 | correspondance_additional_files.tsv | ancien libellé (Table S1…) → numéro d'Additional file, titre, format, source |
-| controle_paquet.tsv | 113 contrôles des consignes (scripts/75) : 112 OK, 1 « à compléter » (marqueurs) |
+| controle_paquet.tsv | 123 contrôles des consignes (scripts/75) : 122 OK, 1 « à compléter » (marqueurs) |
 | consignes/ | consignes de la revue lues le 2026-10-06 (Prepare your manuscript, Prepare supporting information, Research article) |
 
 ## Régénération (poste local : python-docx, openpyxl, Pillow ; non disponibles dans le python système de meso)
@@ -30,7 +30,8 @@ Les md5 des .xlsx et .pdf changent à chaque exécution (date de création écri
 - historique du brouillon retiré (HISTORIQUE, 5 passages des Additional files 1, 6, 12, 17 ; décision JF 2026-10-06) ;
 - Additional file 10 : 2 304 runs complets + sample_accession (reçu ENA) ; année de collecte de l'état ENA actuel
   (15Per2015Ch03A, pêché le 2014-08-20 : 2015 → 2014 sur 3 runs) ;
-- page de titre, DOI Zenodo, rôle des financeurs, contributions, remerciements : marqueurs [TO COMPLETE].
+- DOI Zenodo, rôle des financeurs, contributions, remerciements : marqueurs [TO COMPLETE] (la page de titre vient de la version de travail depuis le 2027-01-01) ;
+- résultats détaillés de la position sur plaque : dans l'Additional file 12, résumés en une phrase dans la liste du manuscrit.
 
 ## Constat ouvert
 

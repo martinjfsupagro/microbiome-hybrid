@@ -1,12 +1,13 @@
 # A_FAIRE — passations par type de session
 
-État au **2026-10-07** (HEAD avant mise à jour `7f8c1a0`). Sections *Analyse*, *Rédaction* et *Autre* mises à jour le 07/10 (validation du 4H, B. Hérodet, miroir GitHub) ; *Soumission de données* inchangée depuis le 06/10 au soir ; *Bibliographie* inchangée depuis le 05/10.
+État au **2027-01-01**. Sections *Analyse* et *Rédaction* mises à jour après le retour d'André ; *Autre* inchangée depuis le 07/10, *Soumission de données* depuis le 06/10, *Bibliographie* depuis le 05/10.
 Chaque section est réécrite par la session concernée à sa clôture (cf. `README.md` du dossier).
 
 ---
 
 ## Analyse
 
+- **Fait le 2027-01-01** : effet du bassin, Avignon / Saint-Just, tests par station, alpha par bassin (R43–R46). Ouvert : origine du Deinococcus en caudale `[À CONFIRMER]`.
 - **Fait le 06/10** : test R31 (contrôle v, R36 : dominance de *C. nasus* non attribuable à l'ordre ; ordre effectif sur l'alpha du hindgut) ; contrôle (vi) campagne de pêche (R39 : détections maintenues, 46 → 52 runs) ; composition en phylums (R37) ; ordination (R38) ; nageoire caudale du Largue (R40) ; taille par catégorie (R42). D2 tranchée (séjour en vivier, hypothèse non testable ici, R32). Abondance différentielle **abandonnée** (décision de JF).
 - **Validé par JF le 07/10** : les choix techniques du 4H pris par l'agent le 03/10 (1 000 lectures au genre, N commun, 500 bootstraps ; Jaccard principal, Bray-Curtis en sensibilité). R33 inchangé.
 - **Ouvert, facultatif** : identité de l'ASV0185 (phylum non assigné, 80 % du midgut de 2015_Caa_1003 ; BLAST non fait) ; part des Mycoplasmatales (comptées dans *Bacillota* par SILVA 138.2) ; mécanisme de l'excès de 12S en plaque 2, colonnes 06–08 `[À CONFIRMER]` ; mécanismes R22/R29/R30 `[À CONFIRMER]`.
@@ -15,14 +16,13 @@ Chaque section est réécrite par la session concernée à sa clôture (cf. `REA
 
 ## Rédaction
 
-- **Fait le 06/10** : version resserrée devenue la référence unique (`MS`, `MS-SUP`) ; D2, décisions 5 et 7, contrôles (v) et (vi), réponses d'André, contraste de sexe non rapporté, Figures S3 (phylums), S4 (ordination), S5 (PERMDISP), taille et Largue dans les limites ; **paquet de soumission Animal Microbiome** (`SOUMIS-AM`, `docs/soumission/`, commit `9a966af`) : manuscrit sans notes, Fig1–5, 18 Additional files, contrôle des consignes 112/113.
-- **Attendu de JF** : (1) remplir les 8 marqueurs [TO COMPLETE] (auteurs, affiliations, courriels, auteur correspondant, DOI Zenodo, rôle des financeurs, contributions, remerciements) ; (2) titre définitif ; (3) références : année du volume imprimé, notice Sinama 2013, pertinence de Wang 2015 [11] et Sevellec 2014 [6], maintien de l'appel à la Table S5 (Additional file 7) au §8.6 ; (4) « Eukaryota » et « Mitochondria » laissés en romain (libellés SILVA) : confirmer ; (5) lettre d'accompagnement, relecteurs suggérés, résumé graphique (facultatif).
-- **B. Hérodet** : dans les remerciements (JF, 07/10) ; la phrase est déjà dans `MS`. Son rôle n'est pas précisé (« aide aux pêches du Suran » `[À CONFIRMER]`) : à donner par André ou JF si on veut qualifier la phrase.
-- **Attendu d'André** : sa part des contributions.
-- **Défaut de la procédure du 06/10** (trouvé le 07/10) : les 8 marqueurs ne sont pas dans `MS`. `scripts/72` les insère **en dur** (l. 76–105) à chaque génération. Remplir `MS` puis régénérer les remettrait, et un texte de contributions saisi dans `MS` fait échouer `assert not pco.text.strip()`. Il faut d'abord adapter `scripts/72`, par exemple pour lire page de titre, contributions, financeurs, DOI et remerciements dans un fichier séparé et ne garder un marqueur que pour un champ vide. Profiter de ce passage pour réduire le marqueur Hérodet à « other acknowledgements ».
-- **Règle** : toute correction se fait dans `MS` / `MS-SUP` (version de travail annotée), puis le paquet est **régénéré** par les scripts 72–75 (commandes dans `docs/soumission/LISEZMOI.md`, exécution locale) — jamais d'édition à la main de `docs/soumission/`.
+- **Fait le 2027-01-01** : retour d'André intégré (`scripts/79`, `docs/reponses_andre_2027-01-01.md`), paquet régénéré (21 Additional files, 4 marqueurs).
+- **Attendu de JF** : (1) DOI Zenodo ; (2) rôle des financeurs ; (3) rôle d'E. Guivier et autres remerciements ; (4) titre définitif ; (5) nom et adresse actuels de l'affiliation 1 ; (6) lettre d'accompagnement, relecteurs suggérés ; (7) références : règle de l'année du volume imprimé, notice Sinama 2013, pertinence de Wang 2015 et Sevellec 2014, défauts de forme (`docs/points_a_regler_2026-10-07.docx` : **numéros d'avant la renumérotation**, table `docs/biblio/correspondance_references_2027-01-01.json`).
+- **Attendu d'André** : contributions des auteurs ; accession des lectures RNA-seq ; ordre des deux seuils de génotypes manquants (< 20 % puis ≤ 10 %) ; adresse de la page GATK ; relecture de la version intégrée.
+- **À vérifier** : Russell et al. 2026 [20] — le texte dit qu'un effet de l'ascendance sur la composition « was not supported », alors que le titre de l'article annonce l'inverse (« while ancestry influences community composition »).
+- **Règle** : toute correction se fait dans `MS` / `MS-SUP`, puis le paquet est **régénéré** par les scripts 72, 73 et 75 (`docs/soumission/LISEZMOI.md`) ; mettre à jour les md5 attendus en tête du script 72. Contributions, financeurs, DOI et remerciements restent des marqueurs insérés par le script 72.
 
-**Passation.** Le texte est prêt à soumettre, moins les 8 marqueurs, qui se remplissent via `scripts/72` et non dans `MS` (voir ci-dessus). Adapter le script 72 puis, avec les informations de JF, régénérer le paquet (72, 73, 75) et relancer les scripts 40 et 30. Lire d'abord `docs/soumission/LISEZMOI.md`, puis les entrées du 06/10 de `DECISIONS.md`.
+**Passation.** Article et supplément à jour du retour d'André, contrôles passés. Restent les informations ci-dessus. Lire d'abord `docs/reponses_andre_2027-01-01.md`.
 
 ## Bibliographie
 

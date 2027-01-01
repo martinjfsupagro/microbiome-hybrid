@@ -168,3 +168,17 @@ Scripts `scripts/53` (construction), `ena_deposit/10_corriger_pertuis_sujet.sh`,
 
 **R42 — La taille diffère entre catégories : longueur totale moyenne Cn 24,4 cm (n = 59), Hy 19,4 (42), Pt 16,0 (78, 1 NA) ; Kruskal-Wallis p = 0,0045. Âge non estimé.**
 Script `scripts/40-verif_article_v2.py` (contrôle de la phrase, `be355a1`) · Entrées `GENO-SEPT` · **dans le manuscrit** (limites, « Five limits »).
+
+## Retour d'André du 2027-01-01 (analyses exploratoires)
+
+**R43 — Effet du bassin (Ain, Ardèche, Durance), la station étant l'unité répliquée : R² médian 14,7 % en midgut et 11,7 % en hindgut (attendu par permutation des stations 6,8 et 6,5 % ; p < 0,05 dans 24/24 strates), 8,7 % en caudale (6,0 % ; 9/12) et 6,2 % en branchie (4,9 % ; 6/12). Chez les toxostomes seuls : 23/24 dans le tube digestif, 10/24 dans les tissus externes. À plaque égale, l'écart entre bassins persiste dans le tube digestif.** Bassin partiellement confondu avec la date de pêche.
+Scripts `scripts/77-effet_bassin.R`, `78` · Entrées `BETA-*`, `META-ANA` → `BASSIN` · **dans le manuscrit** (Table S10, Figure S5), exploratoire.
+
+**R44 — La ressemblance Avignon / Saint-Just se limite à la nageoire caudale : mêmes ASV de Deinococcus à Rosières, Saint-Just et Avignon (médianes 7,6 %, 15,3 %, 0,5 % en 2014 et 64,1 % en 2015 ; 0–5,4 % ailleurs). Dans le tube digestif, la station la plus proche d'Avignon n'est jamais en Ardèche, et c'est le Buëch dans 18 strates sur 24.** Origine (milieu ou technique) non établie `[À CONFIRMER]`.
+Script `scripts/78` · Entrées `ASV-CLEAN`, `TAX`, `META-ANA` → `BASSIN` · **dans le manuscrit** (Figure S5c).
+
+**R45 — Catégorie testée station par station (passe 2) : hybrides contre hotus 18/48 strates à Saint-Just, 5/24 au Largue, 0/48 au Buëch ; contre toxostomes au plus 3 par station. Stations à un seul parent : 0/48 à Avignon, 6/48 à Rosières (branchie), 7/44 à Manosque. Dispersion différente dans 3/140.** 5 à 10 hybrides par station, pas de correction de multiplicité.
+Script `scripts/77` → `BASSIN` · **dans le manuscrit** (Table S11), exploratoire.
+
+**R46 — Alpha externe > interne dans les trois bassins sur les quatre indices (rapports 1,38–4,01 ; p ≤ 0,004), mais pas dans chaque station : 4 indices sur 4 à six stations, 1 à Chavannes, 0 à Manosque et au Largue.**
+Script `scripts/78` (témoin : rapports globaux de l'article reproduits) · Entrées `ALPHA` → `BASSIN` · **dans le manuscrit**.

@@ -35,9 +35,9 @@ prem = []
 for m in re.finditer(r"Additional files? ((?:\d+)(?:(?:, | and )\d+)*)", corps):
     for n in map(int, re.findall(r"\d+", m.group(1))):
         if n not in prem: prem.append(n)
-chk("M3a", "manuscrit", "Additional files cités dans le corps, 1re citation dans l'ordre 1-18", prem, prem == list(range(1, 19)))
+chk("M3a", "manuscrit", "Additional files cités dans le corps, 1re citation dans l'ordre 1-21", prem, prem == list(range(1, 22)))
 lst = [int(m.group(1)) for t in T[iaf + 1:] for m in [re.match(r"Additional file (\d+) \(\.(xlsx|docx|pdf)\)\. ", t)] if m]
-chk("M3b", "manuscrit", "section Additional files : 1-18 avec format", lst, lst == list(range(1, 19)))
+chk("M3b", "manuscrit", "section Additional files : 1-21 avec format", lst, lst == list(range(1, 22)))
 res = SC.residuel("\n".join(T)) + re.findall(r"Supplementary (?:Table|Figure|Note|Data)", "\n".join(T))
 chk("M3c", "manuscrit", "aucun renvoi Supplementary / S résiduel", res[:5] or "aucun", not res)
 # --- M4 figures

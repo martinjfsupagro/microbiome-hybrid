@@ -30,8 +30,8 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import soumission_commun as SC
 
 ART, SUP, OUT = sys.argv[1:4]
-assert hashlib.md5(open(ART, "rb").read()).hexdigest() == "45f528985e2917a93649807822e7e874", "Article : md5 inattendu"
-assert hashlib.md5(open(SUP, "rb").read()).hexdigest() == "e050a3545fdba5e6ec9b014ed707b1a8", "Supplément : md5 inattendu (attendu : sortie du script 74)"
+assert hashlib.md5(open(ART, "rb").read()).hexdigest() == "5eb5e76e362c3076ffb897649b98e651", "Article : md5 inattendu"
+assert hashlib.md5(open(SUP, "rb").read()).hexdigest() == "1ed421cc6eec074eb10ae1ad5d41b77b", "Supplément : md5 inattendu (attendu : sortie du script 79)"
 A = docx.Document(ART)
 
 
@@ -72,13 +72,7 @@ for p in A.paragraphs:
 # ---------------------------------------------------------------- 3. page de titre
 P = A.paragraphs
 assert P[0].text == "Host-associated bacterial microbiota of hybridising cyprinid fishes"
-anchor = P[0]._p
-for t in reversed(["[TO COMPLETE: full names of all authors, with affiliation numbers]",
-                   "[TO COMPLETE: institutional addresses of all authors]",
-                   "[TO COMPLETE: e-mail addresses of all authors]",
-                   "Corresponding author: [TO COMPLETE: name and e-mail address]"]):
-    el = OxmlElement("w:p"); anchor.addnext(el)
-    np_ = Paragraph(el, P[0]._parent); np_.style = A.styles["Normal"]; np_.add_run(t)
+assert P[1].text.startswith("Jean-François Martin"), P[1].text[:80]   # page de titre tenue dans la version de travail depuis le 2027-01-01 (scripts/79)
 # ---------------------------------------------------------------- 4. appels
 iref = para_index("References"); ifl = para_index("Figure legends")
 for i, p in enumerate(A.paragraphs):
@@ -102,9 +96,9 @@ assert not pco.text.strip(), repr(pco.text[:120])
 pco.add_run("[TO COMPLETE: contribution of each author, by initials; e.g. “XX designed the study … All authors read and "
             "approved the final manuscript.”]")
 pac = A.paragraphs[heads["Acknowledgements"] + 1]
-pac.add_run(" [TO COMPLETE: role of Benjamin Hérodet; other acknowledgements.]")
+pac.add_run(" [TO COMPLETE: role of Emmanuel Guivier and other acknowledgements.]")
 # ---------------------------------------------------------------- 6. 16S rRNA gene
-for old, new in SC.TERMES[:4]:
+for old, new in SC.TERMES[:2]:   # les deux tournures « plate position » sont passées sous la Table S8 (scripts/79)
     hits = [p for i, p in enumerate(A.paragraphs) if old in p.text and not (iref < i < ifl)]
     assert len(hits) == 1, (old, len(hits)); replace_once(hits[0], old, new)
 # ---------------------------------------------------------------- 7. italiques
@@ -135,6 +129,9 @@ for j, (k0, lab, _) in enumerate(starts):
     if lab[0] == "F":
         cap = ptext(body[k0 + 1]); DESC[lab] = re.sub(r"^Figure S\d+\.\s*", "", cap); continue
     txt = [ptext(body[k]) for k in range(k0 + 1, k1) if body[k].tag.endswith("}p")]
+    if lab == "T8":                                          # résultats détaillés : dans le fichier, pas dans la liste
+        j0 = [q for q, t in enumerate(txt) if t.startswith("Detailed results.")]; assert len(j0) == 1
+        txt = txt[:j0[0]] + ["Detailed results of the plate-position analysis follow the table."]
     DESC[lab] = " ".join(t for t in txt if t)
 DESC["T7"] = SC.texte_T7(DESC["T7"])
 assert "ENA_accessions_durance.tsv" not in DESC["T7"] and "excerpt" not in DESC["T7"], DESC["T7"][:300]
@@ -187,7 +184,7 @@ cit = []
 for m in re.finditer(r"Additional files? ((?:\d+(?:, | and )?)+)", corps):
     for n in re.findall(r"\d+", m.group(1)):
         if int(n) not in cit: cit.append(int(n))
-assert cit == list(range(1, 19)), cit
+assert cit == list(range(1, 22)), cit
 assert "Additional file 12 and Additional file 13" not in corps
 assert all(B.paragraphs[i].style.name == "Normal" for i in range(1, 5))
 assert not any(SC.couleur(r) for p in B.paragraphs for r in p.runs)
@@ -198,4 +195,4 @@ assert all(p.paragraph_format.line_spacing == 2.0 for p in B.paragraphs)
 hors_ref = "\n".join(T[:iref] + T[ifl:])
 assert not SC.seize_s_isole(hors_ref), SC.seize_s_isole(hors_ref)
 print(f"{OUT} | md5 {hashlib.md5(open(OUT, 'rb').read()).hexdigest()} | paragraphes retirés {removed} | marqueurs {len(brack)} | "
-      f"Additional files cités dans l'ordre 1-18")
+      f"Additional files cités dans l'ordre 1-21")

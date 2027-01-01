@@ -12,7 +12,7 @@ formatage pour Animal Microbiome (consignes lues le 2026-10-06 : « Prepare your
 import re, copy
 from docx.text.run import Run
 
-ORDER = ["T1", "T2", "T3", "N1", "T4", "N2", "T5", "T6", "F1", "T7", "N3", "T8", "F2", "F3", "T9", "F4", "T10", "F5"]
+ORDER = ["T1", "T2", "T3", "N1", "T4", "N2", "T5", "T6", "F1", "T7", "N3", "T8", "F2", "F3", "T9", "F4", "T10", "F5", "T11", "T12", "F6"]
 AF = {lab: i + 1 for i, lab in enumerate(ORDER)}
 KIND = {"Table": "T", "Figure": "F", "Note": "N"}
 FMT = {"T": "xlsx", "N": "docx", "F": "pdf"}
@@ -64,7 +64,7 @@ ESPECES = ["Parachondrostoma toxostoma", "Chondrostoma nasus", "P. toxostoma", "
 TAXONS = ["Pseudomonadota", "Fusobacteriota", "Bacteroidota", "Bacillota", "Verrucomicrobiota", "Thermodesulfobacteriota",
           "Deinococcota", "Chlamydiota", "Planctomycetota", "Actinomycetota", "Spirochaetota", "Cyanobacteriota",
           "Proteobacteria", "Firmicutes", "Bacteroidetes", "Fusobacteria", "Actinobacteria", "Cyanobacteria", "Tenericutes",
-          "Mollicutes", "Mycoplasmatales", "Deltaproteobacteria", "Desulfuromonadia", "Desulfovibrionia", "Desulfobulbia"]
+          "Mollicutes", "Mycoplasmatales", "Deltaproteobacteria", "Desulfuromonadia", "Desulfovibrionia", "Desulfobulbia", "Deinococcus"]
 ITAL = re.compile(r"\b(" + "|".join(re.escape(x) for x in ESPECES + TAXONS) + r")\b")
 
 

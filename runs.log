@@ -249,3 +249,9 @@
 2027-01-01T14:21:18+00:00	END rc=0	13531139	04277aa	77-effet_bassin.R
 2027-01-01T14:21:18+00:00	START	13531139	04277aa	78-synthese_bassin.py
 2027-01-01T14:22:02+00:00	END rc=0	13531139	04277aa	78-synthese_bassin.py
+2027-01-01T14:27:45+00:00	START	13531255	0fa3139	78-synthese_bassin.py
+2027-01-01T14:28:07+00:00	END rc=0	13531255	0fa3139	78-synthese_bassin.py
+2027-01-01T14:31:15+00:00	START	local	0fa3139	40-verif_article_v2.py
+2027-01-01T14:31:18+00:00	END rc=0	local	0fa3139	40-verif_article_v2.py
+2027-01-01T14:31:18+00:00	START	local	0fa3139	30-verif_article.py
+2027-01-01T14:31:34+00:00	END rc=0	local	0fa3139	30-verif_article.py
