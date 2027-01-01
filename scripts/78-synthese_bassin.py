@@ -24,7 +24,7 @@ for ens, lab in (("tous", "all fish"), ("Pt", "P. toxostoma only")):
     for m in MET:
         for t in TIS:
             g = A3[(A3.ens == ens) & (A3.metrique == m) & (A3.tissu == t)]; assert len(g) == 3
-            rows.append([lab, MET[m], TEN[t], f"{g.n.min()}–{g.n.max()}" if g.n.min() != g.n.max() else str(g.n.min()), int(g.n_st.iloc[0]),
+            rows.append([lab, MET[m], TEN[t], f"{g.n.min()}–{g.n.max()}" if g.n.min() != g.n.max() else str(g.n.min()), f"{g.n_st.min()}–{g.n_st.max()}" if g.n_st.min() != g.n_st.max() else str(g.n_st.min()),
                          f"{100*g.R2_bassin.median():.1f}", f"{100*g.R2_attendu.median():.1f}", f"{100*g.R2_station_dans_bassin.median():.1f}",
                          f"{(g.p_F < .05).sum()}/3", f"{g.p_F.max():.3f}"])
 pd.DataFrame(rows, columns=["Fish", "Metric", "Tissue", "n", "Stations", "Basin R² (%)", "Basin R² expected (%)", "Station within basin R² (%)", "Runs with p < 0.05", "Max p"]).to_csv(O + "table_S10.tsv", sep="\t", index=False)
@@ -32,6 +32,8 @@ for ens in ("tous", "Pt"):
     for t in TIS:
         g = A3[(A3.ens == ens) & (A3.tissu == t)]
         J[f"bassin_{ens}_{t}"] = dict(R2=100*g.R2_bassin.median(), att=100*g.R2_attendu.median(), st=100*g.R2_station_dans_bassin.median(), sig=int((g.p_F < .05).sum()), n=len(g))
+J["stations_par_strate"] = {f"{e}|{t}": sorted(set(int(v) for v in A3[(A3.ens == e) & (A3.tissu == t)].n_st)) for e in ("tous", "Pt") for t in TIS}
+J["attributions_detail"] = {e: {str(int(a)): int(b) for a, b in A3[A3.ens == e].drop_duplicates("n_st").set_index("n_st").n_attr.items()} for e in ("tous", "Pt")}
 J["attributions"] = {e: int(A3[A3.ens == e].n_attr.max()) for e in ("tous", "Pt")}
 # ---- table S11
 C["sig"] = C.p < .05; rows = []
